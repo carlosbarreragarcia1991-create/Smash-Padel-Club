@@ -802,5 +802,34 @@ function inicializarGracias() {
 }
 
 </script>
+
+   <script>
+    window.dataLayer = window.dataLayer || [];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var buyButtons = document.querySelectorAll('a[href*="tipo=producto"]');
+      
+      buyButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+          var urlParams = new URLSearchParams(button.getAttribute('href').split('?')[1]);
+          var itemName = urlParams.get('item');
+          var itemPrice = parseFloat(urlParams.get('valor')) || 0;
+
+          window.dataLayer.push({
+            'event': 'add_to_cart',
+            'ecommerce': {
+              'currency': 'EUR',
+              'value': itemPrice,
+              'items': [{
+                'item_name': itemName,
+                'price': itemPrice,
+                'quantity': 1
+              }]
+            }
+          });
+        });
+      });
+    });
+  </script>
 </body>
 </html>
